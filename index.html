@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>قلب متحرك</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* القلب الكبير */
+.heart {
+    width: 120px;
+    height: 120px;
+    background: red;
+    position: relative;
+    transform: rotate(-45deg);
+    animation: beat 1s infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    width: 120px;
+    height: 120px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart::before {
+    top: -60px;
+    left: 0;
+}
+
+.heart::after {
+    left: 60px;
+    top: 0;
+}
+
+/* النص داخل القلب - تم إصلاحه لإظهار الجملة كاملة */
+.text {
+    position: absolute;
+    transform: rotate(45deg);
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    font-size: 18px;
+    width: max-content;
+    white-space: nowrap;
+    
+    padding: 4px 8px;
+    border-radius: 30px;
+    letter-spacing: 1px;
+    top: 50%;
+    left: 50%;
+    transform-origin: center;
+    transform: translate(-50%, -50%) rotate(45deg);
+    z-index: 10;
+}
+
+/* حركة النبض */
+@keyframes beat {
+    0%   { transform: rotate(-45deg) scale(1); }
+    50%  { transform: rotate(-45deg) scale(1.2); }
+    100% { transform: rotate(-45deg) scale(1); }
+}
+
+/* القلوب الصغيرة */
+.small-heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    transform: rotate(-45deg);
+    animation: float 4s linear infinite;
+}
+
+.small-heart::before,
+.small-heart::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.small-heart::before {
+    top: -10px;
+}
+
+.small-heart::after {
+    left: 10px;
+}
+
+/* حركة الطلوع */
+@keyframes float {
+    0% {
+        bottom: 0;
+        opacity: 1;
+    }
+    100% {
+        bottom: 100%;
+        opacity: 0;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="heart">
+    <div class="text"> I LOVE YOU </div>
+</div>
+
+<!-- قلوب صغيرة -->
+<div class="small-heart" style="left:20%; animation-delay:0s;"></div>
+<div class="small-heart" style="left:40%; animation-delay:1s;"></div>
+<div class="small-heart" style="left:60%; animation-delay:2s;"></div>
+<div class="small-heart" style="left:80%; animation-delay:3s;"></div>
+
+</body>
+</html>
